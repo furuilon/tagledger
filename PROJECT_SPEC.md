@@ -21,7 +21,7 @@
 
 ## Test coverage and verification status
 
-The test suite uses local Git fixtures to cover lightweight and annotated tags, additions/deletions/moves, malformed ref output, baseline validation, no-clobber output safety, report escaping, exit codes, and the explicit `advance` gates. Regression cases verify that a pre-existing or concurrently created output remains intact unless replacement was explicitly requested. The hosted workflow targets Ubuntu, macOS and Windows with Python 3.11–3.14; see the [Actions page](https://github.com/furuilon/tagledger/actions/workflows/tests.yml) for results associated with each commit. The declared Git 2.30 minimum and a standalone current sdist inspection remain unverified. The package is not published to PyPI.
+The test suite uses local Git fixtures to cover lightweight and annotated tags, additions/deletions/moves, malformed ref output, baseline validation, no-clobber output safety, report escaping, exit codes, and the explicit `advance` gates. Regression cases verify that a pre-existing or concurrently created output remains intact unless replacement was explicitly requested. The hosted workflow targets Ubuntu, macOS and Windows with Python 3.11–3.14; see the [Actions page](https://github.com/furuilon/tagledger/actions/workflows/tests.yml) for results associated with each commit. The hosted workflow does not pin the declared Git 2.30 minimum. The package is not published to PyPI.
 
 ## Risks
 

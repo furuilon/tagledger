@@ -649,6 +649,28 @@ class GitIntegrationTests(unittest.TestCase):
             next(tag for tag in tags if tag.name == "v2.0.0").target_oid,
         )
 
+    def test_nested_annotated_tag_keeps_outer_object_and_final_target(self) -> None:
+        self.git(
+            "tag", "-a", "nested", "-m", "release alias", "v2.0.0", cwd=self.remote
+        )
+        tag = next(
+            tag for tag in fetch_remote_tags(str(self.remote)) if tag.name == "nested"
+        )
+        self.assertEqual(tag.kind, "annotated")
+        self.assertEqual(
+            tag.object_oid, self.git("rev-parse", "refs/tags/nested", cwd=self.remote)
+        )
+        self.assertEqual(tag.target_oid, self.commit1)
+
+    def test_local_source_takes_precedence_over_callers_git_directory(self) -> None:
+        caller = self.root / "caller.git"
+        self.git("init", "--bare", str(caller))
+        with patch.dict(
+            os.environ, {"GIT_DIR": str(caller), "GIT_COMMON_DIR": str(caller)}
+        ):
+            tags = fetch_remote_tags(str(self.remote))
+        self.assertEqual([tag.name for tag in tags], ["v1.0.0", "v2.0.0"])
+
     def test_moving_a_remote_tag_is_detected_without_mutating_remote(self) -> None:
         baseline = make_baseline(str(self.remote), fetch_remote_tags(str(self.remote)))
         original_ref = self.git("rev-parse", "refs/tags/v1.0.0", cwd=self.remote)

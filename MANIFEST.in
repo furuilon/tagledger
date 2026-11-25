@@ -1,0 +1,2 @@
+include README.en.md README.zh-CN.md ARCHITECTURE.md CHANGELOG.md CONTRIBUTING.md PROJECT_SPEC.md TECHNICAL_INNOVATION.md
+include PERFORMANCE_NOTES.md assets/README.md assets/tagledger-icon.svg tools/benchmark_parser.py

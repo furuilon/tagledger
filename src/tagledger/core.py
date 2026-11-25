@@ -235,12 +235,23 @@ def fetch_remote_tags(source: str) -> list[TagRef]:
             "git",
             "-C",
             str(local_path),
-            "for-each-ref",
-            "--format=%(refname)%09%(objectname)%09%(*objectname)",
-            "refs/tags",
+            "show-ref",
+            "--tags",
+            "--dereference",
         ]
     try:
         environment = os.environ.copy()
+        if local_query:
+            # Git hooks export the calling repository's paths. Read the source the user selected.
+            for key in (
+                "GIT_DIR",
+                "GIT_COMMON_DIR",
+                "GIT_WORK_TREE",
+                "GIT_OBJECT_DIRECTORY",
+                "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+                "GIT_NAMESPACE",
+            ):
+                environment.pop(key, None)
         # Restrict transports even if a user's Git configuration enables custom remote helpers.
         environment["GIT_ALLOW_PROTOCOL"] = "http:https:ssh:git"
         environment["GIT_PROTOCOL_FROM_USER"] = "0"
@@ -251,22 +262,17 @@ def fetch_remote_tags(source: str) -> list[TagRef]:
         raise TagLedgerError(
             "Git could not be started or its output could not be read."
         ) from exc
+    if local_query and returncode == 1 and not stdout:
+        # show-ref exits 1 when no refs match --tags.
+        return []
     if returncode != 0:
         # Git's stderr can include remote URLs or credential-helper details. Keep it out of reports.
         raise TagLedgerError(
             f"Git could not read tags from the configured remote (exit {returncode})."
         )
     if local_query:
-        ls_remote_lines = []
-        for number, line in enumerate(stdout.splitlines(), 1):
-            fields = line.split("\t")
-            if len(fields) != 3 or not fields[0].startswith("refs/tags/"):
-                raise TagLedgerError(f"Malformed local tag listing on line {number}.")
-            ref, object_oid, peeled_oid = fields
-            ls_remote_lines.append(f"{object_oid}\t{ref}")
-            if peeled_oid:
-                ls_remote_lines.append(f"{peeled_oid}\t{ref}^{{}}")
-        return parse_ls_remote("\n".join(ls_remote_lines))
+        # show-ref separates OIDs and refs with a space; ls-remote uses a tab.
+        stdout = "\n".join(line.replace(" ", "\t", 1) for line in stdout.splitlines())
     return parse_ls_remote(stdout)
 
 

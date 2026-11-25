@@ -10,7 +10,7 @@ A maintainer can query `git ls-remote --tags` and compare text manually, or rely
 
 ## TagLedger method
 
-1. Read remote tags with `git ls-remote --tags`; for a local repository use `git for-each-ref`.
+1. Read remote tags with `git ls-remote --tags`; for a local repository use `git show-ref --tags --dereference`.
 2. Join each annotated ref row to its `^{}` peeled row. Store `name`, tag object OID, target OID, and tag kind.
 3. Apply the same include patterns to baseline and current refs.
 4. Compare names over the union of both sets. Distinguish add/delete, target move, and tag-object-only change.
