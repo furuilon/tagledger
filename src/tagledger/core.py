@@ -1044,7 +1044,7 @@ footer{{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font:1
 @media(prefers-reduced-motion:reduce){{*,*::before,*::after{{scroll-behavior:auto!important;transition:none!important}}}}
 </style></head>
 <body><main class="shell"><header><div class="brand">TagLedger / reference audit</div><div class="stamp">CHECKED {html.escape(report["checked_at"])}</div></header>
-<h1>History leaves<br>fingerprints.</h1><p class="lede">A read-only comparison of the tag refs visible now against the baseline you recorded. This report identifies drift; it cannot tell which revision is authoritative.</p>
+<h1>Git tag comparison</h1><p class="lede">A read-only comparison of the tag refs visible now against the baseline you recorded. This report identifies drift; it cannot tell which revision is authoritative.</p>
 <section class="hero"><div class="signal"><div class="eyebrow">{severity.upper()} · SNAPSHOT COMPARISON</div><h2>{summary["change_count"]} tag changes</h2><p>{summary["tag_count"]} tags visible in this check · the baseline remains untouched.</p></div>
 <div class="metrics"><div class="metric"><strong>{summary["error_count"]}</strong><span>fixed-version findings</span></div><div class="metric"><strong>{summary["warning_count"]}</strong><span>review findings</span></div><div class="metric"><strong>{summary["info_count"]}</strong><span>new refs</span></div><div class="metric"><strong>{summary["tag_count"]}</strong><span>current refs</span></div></div></section>
 <dl class="meta"><dt>Remote</dt><dd>{html.escape(report["source"])}</dd><dt>Baseline</dt><dd>{html.escape(report.get("baseline_captured_at") or "unknown")}</dd><dt>Current check</dt><dd>{html.escape(report["checked_at"])}</dd></dl>

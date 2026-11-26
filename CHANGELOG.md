@@ -2,6 +2,8 @@
 
 ## 0.2.1 — development snapshot (unreleased)
 
+- Keep console output usable when the terminal encoding cannot display a tag or path.
+- Include localized guides in source archives and check the installed distributions in CI.
 - Local repositories now resolve nested annotated tags to their final target, matching a remote tag listing. Older local baselines containing nested tags may report a one-time target difference. Compare the recorded object with `git rev-parse 'refs/tags/<name>^{}'` before accepting an update.
 - A Git hook's inherited repository paths no longer override the selected local source.
 - The source distribution includes the reader documentation, icon and its source note.

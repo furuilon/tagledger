@@ -10,3 +10,9 @@ Contributions should preserve read-only verification and explicit baseline chang
 - Keep release authenticity, signatures and provenance outside the claim unless they are independently implemented and tested.
 
 Run `python -m unittest discover -s tests -v` with `PYTHONPATH=src` before proposing changes.
+
+## Reporting a problem
+
+When reporting a tag comparison, include Python and Git versions, the command and exit code, and a small local fixture that shows the expected tag objects. Review any baseline or report before attaching it because it can contain repository addresses.
+
+Update the localized examples under `docs/i18n/` when you change a command they use.

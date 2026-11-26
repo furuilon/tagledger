@@ -14,7 +14,9 @@ TagLedger 为依赖仓库保存一份明确、可审阅的 Git tag 历史基线�
 
 **它能发现漂移，但不能判断哪个版本才是真实可信的版本。** 首次保存基线前，请通过可信渠道核对来源和版本。
 
-English version：[README.md](README.md) · [项目规格](PROJECT_SPEC.md) · [技术机制](TECHNICAL_INNOVATION.md) · [架构](ARCHITECTURE.md) · [版本记录](CHANGELOG.md)
+[English](README.md) · [繁體中文](docs/i18n/README.zh-TW.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Português (Brasil)](docs/i18n/README.pt-BR.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Русский](docs/i18n/README.ru.md)
+
+[项目规格](PROJECT_SPEC.md) · [技术机制](TECHNICAL_INNOVATION.md) · [架构](ARCHITECTURE.md) · [版本记录](CHANGELOG.md)
 
 ## 技术栈与支持范围
 
@@ -27,8 +29,6 @@ English version：[README.md](README.md) · [项目规格](PROJECT_SPEC.md) · [
 | CI 矩阵 | GitHub Actions 在 Ubuntu/macOS/Windows × Python 3.11–3.14 上运行；请查看 [Actions 页面](https://github.com/furuilon/tagledger/actions/workflows/tests.yml)核对具体提交的结果。当前 runner 未验证声明的 Git 2.30 最低版本。 |
 | 包版本 | 0.2.1 开发快照；尚无 PyPI 发布 |
 | 许可证 | MIT；见 [LICENSE](LICENSE) |
-
-GitHub Actions 会按提交运行上述系统/Python 矩阵，包括安装、CLI smoke、`pip check` 和完整测试命令；请在 [Actions 页面](https://github.com/furuilon/tagledger/actions/workflows/tests.yml)查看准备使用的具体提交。工作流没有固定 Git 2.30，最低声明版本仍待验证。项目尚未发布到 PyPI。
 
 ## 安装
 
@@ -50,7 +50,7 @@ python -m tagledger.cli --help
 
 ## 使用
 
-先核实上游地址和 tag，然后记录基线：
+先核实上游地址和标签。把 `OWNER/REPOSITORY` 替换为上游仓库的所有者和仓库名，再记录基线。
 
 ```powershell
 tagledger snapshot https://github.com/OWNER/REPOSITORY.git `

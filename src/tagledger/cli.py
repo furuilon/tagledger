@@ -5,6 +5,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from typing import TextIO
 
 from . import __version__
 from .core import (
@@ -21,6 +22,17 @@ from .core import (
     ensure_outside_git_metadata,
     write_text_output,
 )
+
+
+def _print_message(message: str, file: TextIO | None = None) -> None:
+    stream = sys.stdout if file is None else file
+    try:
+        print(message, file=stream)
+    except UnicodeEncodeError:
+        encoding = stream.encoding or "ascii"
+        print(
+            message.encode(encoding, "backslashreplace").decode(encoding), file=stream
+        )
 
 
 def _patterns(values: list[str] | None) -> list[str] | None:
@@ -172,10 +184,10 @@ def run(args: argparse.Namespace) -> int:
                 "No tags matched the source and include patterns. Check the source/filter or pass --allow-empty if this is intentional."
             )
         write_baseline(args.output, baseline, overwrite=overwrite)
-        print(
+        _print_message(
             f"Recorded {len(baseline['tags'])} tag(s) from {args.source} to {args.output}."
         )
-        print("Review and commit this baseline through your normal change process.")
+        _print_message("Review the baseline before committing it.")
         return 0
 
     if args.command == "advance":
@@ -201,7 +213,7 @@ def run(args: argparse.Namespace) -> int:
                 "Baseline replacement requires --yes after you review the current baseline and remote."
             )
         if report["summary"]["error_count"] and not args.accept_changes:
-            print(_text_report(report), file=sys.stderr)
+            _print_message(_text_report(report), file=sys.stderr)
             raise TagLedgerError(
                 "Fixed-version drift exists. Review it and pass --accept-changes only if you intend to reset history."
             )
@@ -220,7 +232,9 @@ def run(args: argparse.Namespace) -> int:
                 "Advancement would remove every recorded tag. The existing baseline was left unchanged; pass --allow-empty only if this empty baseline is intentional."
             )
         write_baseline(args.baseline, replacement, overwrite=True)
-        print(f"Advanced baseline to {len(replacement['tags'])} current tag(s).")
+        _print_message(
+            f"Advanced baseline to {len(replacement['tags'])} current tag(s)."
+        )
         return 0
 
     if args.html:
@@ -237,9 +251,9 @@ def run(args: argparse.Namespace) -> int:
             json.dumps(report, ensure_ascii=False, indent=2) + "\n",
             overwrite=overwrite,
         )
-    print(_text_report(report))
+    _print_message(_text_report(report))
     if args.html:
-        print(f"HTML report: {args.html}")
+        _print_message(f"HTML report: {args.html}")
     return report_exit_code(report)
 
 
@@ -249,10 +263,10 @@ def main() -> None:
     try:
         code = run(args)
     except TagLedgerError as exc:
-        print(f"tagledger: {exc}", file=sys.stderr)
+        _print_message(f"tagledger: {exc}", file=sys.stderr)
         code = 2
     except OSError as exc:
-        print(f"tagledger: Could not write report: {exc}", file=sys.stderr)
+        _print_message(f"tagledger: Could not write report: {exc}", file=sys.stderr)
         code = 2
     raise SystemExit(code)
 

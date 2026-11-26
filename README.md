@@ -14,7 +14,9 @@ It is a local CLI. Remote checks read tag refs only. TagLedger does not checkout
 
 **This tool identifies drift; it cannot tell which revision is authentic.** Verify the first baseline through a trusted source before committing it.
 
-[简体中文](README.zh-CN.md) · [Architecture](ARCHITECTURE.md) · [Project specification](PROJECT_SPEC.md) · [Technical overview](TECHNICAL_INNOVATION.md) · [Changelog](CHANGELOG.md)
+[简体中文](README.zh-CN.md) · [繁體中文](docs/i18n/README.zh-TW.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Português (Brasil)](docs/i18n/README.pt-BR.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Русский](docs/i18n/README.ru.md)
+
+[Architecture](ARCHITECTURE.md) · [Project specification](PROJECT_SPEC.md) · [Technical overview](TECHNICAL_INNOVATION.md) · [Changelog](CHANGELOG.md)
 
 ## Stack and support scope
 
@@ -27,8 +29,6 @@ It is a local CLI. Remote checks read tag refs only. TagLedger does not checkout
 | CI matrix | GitHub Actions runs on Ubuntu/macOS/Windows × Python 3.11–3.14. Check the [Actions page](https://github.com/furuilon/tagledger/actions/workflows/tests.yml) for results on a specific commit. Hosted runners do not validate the declared Git 2.30 minimum. |
 | Package version | 0.2.1 development snapshot; not published to PyPI |
 | License | MIT; see [LICENSE](LICENSE) |
-
-GitHub Actions runs installation, CLI smoke checks, `pip check`, and the full test command in the matrix above for each commit. Use the [Actions page](https://github.com/furuilon/tagledger/actions/workflows/tests.yml) to check the commit you plan to use. The workflow does not pin the declared Git 2.30 minimum. The package has not been published to PyPI.
 
 ## Install
 
@@ -50,7 +50,7 @@ By default, `snapshot` and `verify` refuse to replace existing output files. Use
 
 ## Quick start
 
-Record a baseline after checking that the source URL and version tags are correct:
+Check the upstream URL and version tags first. Replace `OWNER/REPOSITORY` with the upstream owner and repository name.
 
 ```powershell
 tagledger snapshot https://github.com/OWNER/REPOSITORY.git `

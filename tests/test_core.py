@@ -511,6 +511,24 @@ class CompareTests(unittest.TestCase):
 
 
 class GitIntegrationTests(unittest.TestCase):
+    def test_redirected_output_keeps_success_for_added_tag(self) -> None:
+        baseline = self.root / "baseline.json"
+        write_baseline(
+            baseline,
+            make_baseline(str(self.remote), fetch_remote_tags(str(self.remote))),
+        )
+        self.git("tag", "v3.0.0", self.commit2, cwd=self.remote)
+        result = subprocess.run(
+            [sys.executable, "-m", "tagledger.cli", "verify", str(baseline)],
+            env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+            capture_output=True,
+            text=True,
+            encoding="cp1252",
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("v3.0.0", result.stdout)
+
     def git(
         self, *args: str, cwd: Path | None = None, input_text: str | None = None
     ) -> str:
