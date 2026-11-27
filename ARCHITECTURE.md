@@ -21,7 +21,7 @@ For each ref name in the union of baseline and current names:
 4. same target but object OID changed → `tag-object-changed`;
 5. otherwise unchanged.
 
-Exact semantic-version-shaped names are classified as `version-like-fixed`. Other names remain `unclassified` unless they match a user-specified mutable pattern. Classification controls the suggested severity; it never asserts author intent.
+User-specified mutable patterns take precedence. Version-shaped names, including names with both a prerelease and build suffix, are then classified as `version-like-fixed`. Other names are `unclassified`. Classification determines severity from the tag name and the baseline's mutable patterns.
 
 ## Safety properties
 

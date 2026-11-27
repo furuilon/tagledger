@@ -70,7 +70,7 @@ tagledger verify .tagledger/repository.json `
   --sarif (Join-Path $reportDir 'latest-report.sarif')
 ```
 
-精确版本名（如 `v2.4.1`）默认按固定版本候选处理；`v2`、`stable` 这类可移动别名只有在生成基线时通过 `--mutable` 明确标记，才按可移动引用分类。名称规则只是启发式判断，请核对报告。
+`v2.4.1` 和 `v2.4.1-rc.1+build.5` 这类版本形态的名称默认视为固定版本候选。记录基线时用 `--mutable` 标记 `v2` 或 `stable` 之类的可移动别名。请核对报告中的分类。
 
 对本机 Git 仓库，工具通过 `git show-ref --tags --dereference` 读取 tag，嵌套的附注标签会记录最外层对象和最终目标；对 URL 使用 `git ls-remote --tags`。如果仓库需要认证，则由本机已配置的 Git credential helper 处理。
 

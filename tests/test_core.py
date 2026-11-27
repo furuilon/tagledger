@@ -1126,13 +1126,15 @@ class GitIntegrationTests(unittest.TestCase):
         from argparse import Namespace
         from tagledger.cli import run
 
+        version_tag = "v1.2.3-rc.1+build.5"
+        self.git("tag", version_tag, self.commit1, cwd=self.remote)
         baseline_path = self.root / "advance-baseline.json"
         write_baseline(
             baseline_path,
             make_baseline(str(self.remote), fetch_remote_tags(str(self.remote))),
         )
         original = baseline_path.read_bytes()
-        self.git("update-ref", "refs/tags/v1.0.0", self.commit2, cwd=self.remote)
+        self.git("update-ref", f"refs/tags/{version_tag}", self.commit2, cwd=self.remote)
         args = Namespace(
             command="advance",
             baseline=str(baseline_path),
@@ -1153,7 +1155,7 @@ class GitIntegrationTests(unittest.TestCase):
             self.assertEqual(run(args), 0)
         advanced = json.loads(baseline_path.read_text(encoding="utf-8"))
         self.assertEqual(
-            next(tag for tag in advanced["tags"] if tag["name"] == "v1.0.0")[
+            next(tag for tag in advanced["tags"] if tag["name"] == version_tag)[
                 "target_oid"
             ],
             self.commit2,

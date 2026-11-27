@@ -70,7 +70,7 @@ tagledger verify .tagledger/repository.json `
   --sarif (Join-Path $reportDir 'latest-report.sarif')
 ```
 
-An exact version name such as `v2.4.1` is treated as a fixed-version candidate by default. Floating aliases such as `v2` or `stable` are only treated as mutable when you explicitly pass `--mutable` during snapshot creation. Naming is only a heuristic; inspect the diff.
+Version-shaped names such as `v2.4.1` and `v2.4.1-rc.1+build.5` are fixed-version candidates by default. Use `--mutable` when recording a baseline to mark aliases such as `v2` or `stable` as movable. Review the classification in the report.
 
 For a local Git repository, the tool reads tags with `git show-ref --tags --dereference`. Annotated tags preserve the outer tag object and the final target even if one tag points to another. For a URL, it calls `git ls-remote --tags`. If Git authentication is required, Git uses the credential helpers already configured on your machine.
 

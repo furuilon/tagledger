@@ -18,7 +18,7 @@ from urllib.parse import parse_qsl, urlsplit
 from . import __version__
 
 SCHEMA_VERSION = 1
-SEMVER_TAG = re.compile(r"^v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
+SEMVER_TAG = re.compile(r"^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
 MAX_TAG_REFS = 100_000
 MAX_GIT_OUTPUT_BYTES = 16 * 1024 * 1024
 MAX_BASELINE_BYTES = 64 * 1024 * 1024
